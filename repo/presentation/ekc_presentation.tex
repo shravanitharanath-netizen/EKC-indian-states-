@@ -1,0 +1,121 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usepackage{booktabs}
+
+\title[Income and Energy CO$_2$ in Indian States]{Income Growth and Energy CO$_2$ across Indian States, 2005--2018}
+\subtitle{Is there an environmental Kuznets curve, and what role does power generation play?}
+\author{Shravani Tharanath}
+\institute[Ambedkar School of Economics]{Dr.\ B.R.\ Ambedkar School of Economics University, Bengaluru}
+\date{December 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Question and gap}
+  \begin{itemize}
+    \item \textbf{Question:} as Indian states get richer, does CO$_2$ per person fall?
+    \item \textbf{EKC idea:} pollution rises with income, peaks, then falls.
+    \item \textbf{State-level studies} for India use local air pollutants (Mohapatra \& Giri 2009; Psychogyios 2017; Pandey \& Mishra 2021).
+    \item \textbf{CO$_2$ studies} are mostly national time series (e.g.\ Sharmiladevi 2024).
+    \item \textbf{This paper:} a state panel of energy CO$_2$ split by source, plus a decomposition of emissions growth. To our knowledge, this combination is new.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Data and method}
+  \begin{itemize}
+    \item 31 states and union territories $\times$ 14 years (2005--06 to 2018--19) = 434 observations.
+    \item CO$_2$: GHG Platform India, by state and source. Income: RBI state income at constant prices, two base years linked at 2011--12. Population: derived from state income totals.
+    \item Andhra Pradesh and Telangana excluded (sources treat the split differently).
+  \end{itemize}
+  \[
+    \ln\!\left(\frac{CO_{2,it}}{POP_{it}}\right)=\alpha_i+\lambda_t+\beta_1\ln y_{it}+\beta_2(\ln y_{it})^2+\varepsilon_{it}
+  \]
+  \begin{itemize}
+    \item State effects $\alpha_i$; year effects $\lambda_t$ in some models; errors clustered by state.
+    \item Elasticity: $\beta_1+2\beta_2\ln y$. Turning point: $\exp\!\big(-\beta_1/(2\beta_2)\big)$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Result 1: emissions rise with income, more slowly at higher incomes}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+     & State FE & State + year FE \\
+    \midrule
+    $\ln y$ & 3.920 (p = 0.013) & 3.119 (p = 0.110) \\
+    $(\ln y)^2$ & $-0.144$ (p = 0.040) & $-0.118$ (p = 0.157) \\
+    Turning point & Rs 8.5 lakh & Rs 5.3 lakh \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4cm}
+  \begin{itemize}
+    \item Highest observed income: Rs 3.09 lakh, so the turning point is outside the data.
+    \item Elasticity: 1.08 at Rs 20,000; 0.81 at Rs 50,000; 0.62 at Rs 1 lakh; 0.30 at Rs 3 lakh. It never reaches zero.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Result 2: how solid is the curve? (1,000 resamples of states)}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \small
+      \begin{tabular}{lcc}
+        \toprule
+        State-cluster bootstrap & State FE & + year FE \\
+        \midrule
+        Squared term $<0$ & 99.7\% & 92.5\% \\
+        Turning point above data & 90.5\% & 62.2\% \\
+        Turning point inside data & 9.2\% & 30.2\% \\
+        95\% interval, $\beta_2$ & $[-0.29,-0.03]$ & $[-0.30,+0.04]$ \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \item Bend is significant with state effects only.
+        \item Depends on the sample: strongest when small and north-eastern states are dropped.
+        \item A cubic term adds nothing (p = 0.61).
+        \item The data cannot say whether emissions flatten at the top of the income range.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Result 3: where is the curvature, and who changed emissions?}
+  \begin{itemize}
+    \item Curvature is concentrated in public power generation. Excluding it, the squared term is near zero.
+    \item But hubs vs other states: no significant difference (joint p = 0.34). A lead, not a finding.
+    \item Decomposition, 2005--2018 (million tonnes): 
+  \end{itemize}
+  \centering
+  \begin{tabular}{cccc}
+    \toprule
+    Total change & Population & Income per person & CO$_2$ per rupee \\
+    \midrule
+    $+1{,}190$ & $+274$ & $+1{,}125$ & $-208$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Cleaner output offset only about 15\% of growth, mostly in richer states ($-201$ vs $-7$ in poorer states).
+    \item Tamil Nadu, Gujarat and Maharashtra cut most; Chhattisgarh and Odisha rose.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion and limits}
+  \textbf{Findings}
+  \begin{itemize}
+    \item CO$_2$ per person rises with income; the response weakens but shows no robust turning point.
+    \item In 2005--2018, income and population growth dominated; income growth alone did not lower emissions.
+  \end{itemize}
+  \textbf{Limits}
+  \begin{itemize}
+    \item No control variables; 14 years and 31 clusters; Andhra Pradesh and Telangana excluded.
+    \item Production-based emissions (where fuel is burned); sector and hub tests are exploratory.
+    \item Results are associations, not causal effects.
+  \end{itemize}
+\end{frame}
+
+\end{document}
